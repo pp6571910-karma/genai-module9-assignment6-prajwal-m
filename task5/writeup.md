@@ -1,0 +1,7 @@
+# Task 5 Write-up: Multi-Page Shared State and Cloud Deployment
+
+## Multi-Page Shared State Design
+In a multi-page Streamlit application, every page switch or widget interaction triggers script re-runs. To keep conversation history, indexed documents, query counts, and token metrics synchronized across app.py, 1_Chat.py, 2_Documents.py, and 3_Analytics.py, all shared structures (messages, vectorstore, doc_registry, query_count, token_usage, and indexed_docs_store) are initialized in st.session_state with safe default fallbacks on each page. doc_registry stores structured metadata (Name, Pages, Chunks, Uploaded At) so the Document Manager can add, remove, or re-index files while Chat and Analytics immediately reflect the current state.
+
+## Deployment Challenges and Fixes
+On Streamlit Community Cloud, persisting a ChromaDB directory to local disk can fail or reset across container restarts due to the ephemeral filesystem. Using an in-memory Chroma collection and keeping document chunks in st.session_state avoids disk permission and persistence issues and allows fast re-indexing from the Documents page. API credentials are loaded via os.environ or python-dotenv locally and st.secrets in production so no secrets are ever committed to GitHub. Repository hosted at [https://github.com/pp6571910-karma/genai-module9-assignment6-prajwal-m](https://github.com/pp6571910-karma/genai-module9-assignment6-prajwal-m).
