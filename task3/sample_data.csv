@@ -1,0 +1,13 @@
+order_id,region,category,quarter,revenue,units_sold,returns
+ORD-1001,North,Electronics,Q1,45000,120,4
+ORD-1002,South,Furniture,Q1,32000,65,6
+ORD-1003,East,Office Supplies,Q2,18500,310,9
+ORD-1004,West,Electronics,Q2,54000,145,3
+ORD-1005,North,Furniture,Q3,41000,82,5
+ORD-1006,South,Electronics,Q3,68000,175,2
+ORD-1007,East,Electronics,Q3,49500,130,4
+ORD-1008,West,Office Supplies,Q3,22000,360,7
+ORD-1009,North,Office Supplies,Q4,27500,410,5
+ORD-1010,South,Furniture,Q4,39000,78,4
+ORD-1011,East,Furniture,Q4,35500,71,3
+ORD-1012,West,Electronics,Q4,74000,190,2

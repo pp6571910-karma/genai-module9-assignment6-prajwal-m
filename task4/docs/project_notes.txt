@@ -1,0 +1,4 @@
+Assignment 6 Task 4 - RAG Chat Assistant Notes:
+- Supports uploading PDF, TXT, or Markdown files in addition to loading files from task4/docs/.
+- Displays top retrieved context chunks and source filenames alongside every answer.
+- Maintains chat history during the session and lets users adjust top-k retrieved chunks.

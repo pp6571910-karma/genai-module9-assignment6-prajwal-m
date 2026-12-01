@@ -1,0 +1,6 @@
+streamlit
+transformers
+keybert
+sentence-transformers
+torch
+pandas

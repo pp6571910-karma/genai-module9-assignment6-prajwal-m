@@ -1,0 +1,5 @@
+# Task 1 Write-up: `@st.cache_resource` in Customer Message Analyser
+
+Using `@st.cache_resource` ensures that heavy local NLP models—sentiment pipelines (`twitter-roberta-base-sentiment-latest` or `twitter-xlm-roberta-base-sentiment`), the DistilRoBERTa 7-emotion classifier, and the KeyBERT `all-MiniLM-L6-v2` embedding model—are downloaded and loaded into memory only once per Streamlit server process and shared across user interactions and widget re-runs. Because Streamlit re-executes scripts from top to bottom whenever a button is clicked or a selectbox changes, caching these objects prevents multi-second reloads on every single analysis.
+
+If `@st.cache_resource` were removed, every click on **Analyse** or change to **Analysis language** would trigger fresh model initialization or re-loading from disk/cache, causing severe latency, unnecessary CPU/GPU memory churn, and sluggish user experience. Caching keeps initial startup cost isolated to first load while making subsequent customer message analyses fast and responsive.

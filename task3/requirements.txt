@@ -1,0 +1,8 @@
+streamlit
+pandas
+pandasai
+plotly
+openpyxl
+openai
+langchain-openai
+python-dotenv
