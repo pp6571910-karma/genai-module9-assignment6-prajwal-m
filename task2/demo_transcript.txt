@@ -1,0 +1,35 @@
+Question asked to all three personas: "How can a small team improve customer onboarding?"
+
+--- Persona 1: Business Analyst (llama3) ---
+- Executive Takeaway: Streamlining the first 7 days of onboarding reduces early churn and accelerates time-to-value.
+- Key Metrics (KPIs) to Watch: Time-to-First-Value (TTFV), Day-7 activation rate, onboarding completion rate, and support ticket volume per new user.
+- Actionable Next Steps:
+  - Map the current sign-up-to-first-success journey and remove unnecessary setup friction.
+  - Introduce role-based checklists and automated in-app prompts instead of long static manuals.
+  - Offer short 15-minute office hours or live walkthroughs for high-value accounts.
+
+--- Persona 2: Creative Writer (llama3) ---
+Picture a new customer stepping into a quiet lobby with a single glowing doorway instead of a maze of locked rooms. Great onboarding feels like a warm guide handing them a lantern, showing where the path leads, and letting them take the first step with confidence. When a small team replaces dry instruction sheets with a clear story of what success looks like on day one, confusion fades into curiosity and momentum builds naturally.
+
+--- Persona 3: Python Expert (llama3) ---
+Here is a simple runnable example that tracks onboarding step completion for users and flags who needs a nudge:
+
+onboarding_steps = ["signup", "connect_data", "first_query"]
+
+users = [
+    {"name": "Asha", "completed": {"signup", "connect_data"}, "signed_up_days_ago": 3},
+    {"name": "Ravi", "completed": {"signup", "connect_data", "first_query"}, "signed_up_days_ago": 1},
+]
+
+for user in users:
+    pending = [step for step in onboarding_steps if step not in user["completed"]]
+    if pending and user["signed_up_days_ago"] >= 2:
+        print(f"Nudge {user['name']}: pending steps -> {', '.join(pending)}")
+
+Line-by-line explanation:
+1. onboarding_steps defines the required milestones in order.
+2. users stores sample user progress and how many days ago they signed up.
+3. for user in users: iterates over each user dictionary one by one.
+4. pending = [...] filters out completed steps to list what is still left.
+5. if pending and user["signed_up_days_ago"] >= 2: checks if tasks remain and enough time has passed.
+6. print(...) outputs a clear reminder message for the team.
